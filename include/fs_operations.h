@@ -14,4 +14,5 @@ int shadow_write(const char *path, const char *buf, size_t size, off_t offset, s
 int shadow_release(const char *path, struct fuse_file_info *fi);
 int shadow_read(const char *path, char *buf, size_t size,
                 off_t offset, struct fuse_file_info *fi);
+                
 #endif // FS_OPERATIONS_H

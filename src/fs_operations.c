@@ -104,4 +104,35 @@ return -errno;
 return 0;
 }
 
+int shadow_read(const char *path, char *buf, size_t size,
+                off_t offset, struct fuse_file_info *fi) {
+    (void)fi;
+
+    char fpath[PATH_MAX];
+
+    // Try the cache first.
+    snprintf(fpath, sizeof(fpath), "./shadow_cache%s", path);
+
+    int fd = open(fpath, O_RDONLY);
+
+    // Fall back to persistent storage on a cache miss.
+    if (fd == -1) {
+        snprintf(fpath, sizeof(fpath), "./shadow_storage%s", path);
+        fd = open(fpath, O_RDONLY);
+    }
+
+    if (fd == -1)
+        return -errno;
+
+    ssize_t res = pread(fd, buf, size, offset);
+    int saved_errno = errno;
+
+    close(fd);
+
+    if (res == -1)
+        return -saved_errno;
+
+    return (int)res;
+}
+
 

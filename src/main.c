@@ -11,6 +11,7 @@ static const struct fuse_operations shadow_oper = {
 .readdir = shadow_readdir,
 .create = shadow_create,
 .write = shadow_write,
+.read = shadow_read,
 .release = shadow_release,
 };
 
